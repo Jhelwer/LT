@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Liturgia">
 
-  <title>Asistente de Liturgia v2.0</title>
+  <title>Asistente de Liturgia · Prueba de roles</title>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Archivo de estilos CSS externo -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3.0.1">
 </head>
 
 <body>
@@ -33,38 +33,11 @@
         <div class="app-title">
 
           <div class="app-logo">
-            <svg viewBox="0 0 120 120"
-                width="44"
-                height="44"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true">
-
-              <rect width="120" height="120"
-                    rx="26" fill="#004b87"/>
-
-              <!-- Cruz -->
-              <path d="M60 25 V64 M45 39 H75"
-                    stroke="#F4CE6B"
-                    stroke-width="7"
-                    stroke-linecap="round"/>
-
-              <!-- Biblia abierta -->
-              <path d="M21 70 Q39 62 60 76
-                      Q81 62 99 70
-                      L99 93 Q80 85 60 98
-                      Q40 85 21 93 Z"
-                    fill="none"
-                    stroke="white"
-                    stroke-width="3.5"/>
-
-              <path d="M60 76 L60 98"
-                    stroke="white"
-                    stroke-width="3"/>
-            </svg>
+            📄
           </div>
 
           <div>
-            <h1>Asistente de <span class="title-highlight">Liturgia</span></h1>
+            <h1>Asistente de Liturgia</h1>
 
             <div class="subtitle">
               <small>Versión <span id="app-version-footer">2.2</span> | Powered by Jhelwer</small>
@@ -105,28 +78,14 @@
           Información general
         </div>
 
-        <div class="field-row-2col info-general-grid">
+        <div class="field-row-2col">
+
           <!-- FECHA -->
 
           <div class="field-group">
-                   
+
             <label for="fecha">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24"
-                    width="18"
-                    height="18"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="2"/>
-                  <path d="M16 3v4M8 3v4M3 10h18"/>
-                  <path d="M8 14h2M14 14h2M8 18h2"/>
-                </svg>
-                Fecha del sermón
-              </span>
+              <span>📅 Fecha del sermón</span>
             </label>
 
             <div class="input-wrapper">
@@ -156,24 +115,7 @@
           <div class="field-group">
 
             <label for="lectura">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <path d="M12 7v14"/>
-                  <path d="M3 18V5a2 2 0 0 1 2-2h3
-                          a4 4 0 0 1 4 4
-                          4 4 0 0 1 4-4h3
-                          a2 2 0 0 1 2 2v13
-                          a1 1 0 0 1-1 1h-4
-                          a4 4 0 0 0-4 2
-                          4 4 0 0 0-4-2H4
-                          a1 1 0 0 1-1-1z"/>
-                </svg>
-                Lectura bíblica
-              </span>
+              <span>📖 Lectura bíblica</span>
             </label>
 
             <div class="input-wrapper">
@@ -285,31 +227,7 @@
         <div class="field-group">
 
           <label for="predicador">
-            <span class="label-icon">
-              <svg
-                viewBox="0 0 24 24"
-                width="18"
-                height="18"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
-
-                <!-- Cápsula del micrófono -->
-                <rect x="9" y="2" width="6" height="12" rx="3"/>
-
-                <!-- Soporte inferior -->
-                <path d="M5 10a7 7 0 0 0 14 0"/>
-
-                <!-- Base -->
-                <path d="M12 17v5"/>
-                <path d="M8 22h8"/>
-
-              </svg>
-              Predicador principal
-            </span>
+            <span>🎙️ Predicador principal</span>
           </label>
 
           <div class="input-wrapper">
@@ -331,22 +249,12 @@
         </div>
 
 
-          <div class="field-row-2col info-general-grid">
+        <div class="field-row-2col">
+
           <!-- HIMNO INICIAL -->
           <div class="field-group">
-
             <label for="himnoInicial">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <circle cx="8" cy="18" r="4"/>
-                  <path d="M12 18V2l7 4"/>
-                </svg>
-                Himno inicial
-              </span>
+              <span>🎵 Himno inicial</span>
             </label>
 
             <div class="input-wrapper">
@@ -367,19 +275,8 @@
 
           <!-- HIMNO FINAL -->
           <div class="field-group">
-
             <label for="himnoFinal">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <circle cx="8" cy="18" r="4"/>
-                  <path d="M12 18V2l7 4"/>
-                </svg>
-                Himno final
-              </span>
+              <span>🎵 Himno final</span>
             </label>
 
             <div class="input-wrapper">
@@ -1028,19 +925,8 @@
 
         <!-- ACOMPAÑANTE 1 -->
         <div class="field-group">
-
           <label for="acompanante1">
-            <span class="label-icon">
-              <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true">
-                <circle cx="12" cy="8" r="5"/>
-                <path d="M20 21a8 8 0 0 0-16 0"/>
-              </svg>
-              Acompañante 1
-            </span>
+            <span>👤 Acompañante 1</span>
           </label>
           <div class="input-wrapper">
             <input
@@ -1055,19 +941,8 @@
 
         <!-- ACOMPAÑANTE 2 -->
         <div class="field-group">
-
           <label for="acompanante2">
-            <span class="label-icon">
-              <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true">
-                <circle cx="12" cy="8" r="5"/>
-                <path d="M20 21a8 8 0 0 0-16 0"/>
-              </svg>
-              Acompañante 2
-            </span>
+            <span>👤 Acompañante 2</span>
           </label>
           <div class="input-wrapper">
             <input
@@ -1097,17 +972,7 @@
           <!-- ACOMPAÑANTE 3 -->
           <div class="field-group">
             <label for="acompanante3">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <circle cx="12" cy="8" r="5"/>
-                  <path d="M20 21a8 8 0 0 0-16 0"/>
-                </svg>
-                Acompañante 3
-              </span>
+              <span>👤 Acompañante 3</span>
             </label>
             <div class="input-wrapper">
               <input
@@ -1121,17 +986,7 @@
           <!-- ACOMPAÑANTE 4 -->
           <div class="field-group">
             <label for="acompanante4">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <circle cx="12" cy="8" r="5"/>
-                  <path d="M20 21a8 8 0 0 0-16 0"/>
-                </svg>
-                Acompañante 4
-              </span>
+              <span>👤 Acompañante 4</span>
             </label>
             <div class="input-wrapper">
               <input
@@ -1145,17 +1000,7 @@
           <!-- ACOMPAÑANTE 5 -->
           <div class="field-group">
             <label for="acompanante5">
-              <span class="label-icon">
-                <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true">
-                  <circle cx="12" cy="8" r="5"/>
-                  <path d="M20 21a8 8 0 0 0-16 0"/>
-                </svg>
-                Acompañante 5
-              </span>
+              <span>👤 Acompañante 5</span>
             </label>
             <div class="input-wrapper">
               <input
@@ -1173,22 +1018,7 @@
         <div class="field-group">
 
           <label for="familiaOracion">
-            <span class="label-icon">
-              <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true">
-                <path d="M11 14H8a2 2 0 0 0-2 2
-                        v1a2 2 0 0 0 2 2h5
-                        a4 4 0 0 0 2.8-1.2L21 13"/>
-                <path d="M2 14h4v7H2z"/>
-                <path d="M12 11 7.5 6.5
-                        a3 3 0 0 1 4.2-4.2L12 3
-                        l.3-.7a3 3 0 0 1 4.2 4.2z"/>
-              </svg>
-              Familia para oración
-            </span>
+            <span>🙏 Familia para oración</span>
           </label>
 
           <div class="input-wrapper">
@@ -1215,19 +1045,7 @@
         <div class="field-group">
 
           <label for="adoracionInfantil">
-            <span class="label-icon">
-              <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true">
-                <circle cx="12" cy="13" r="9"/>
-                <path d="M9 9h.01M15 9h.01"/>
-                <path d="M9 16c1.5 2 4.5 2 6 0"/>
-                <path d="M12 4c-1-2 1-3 2-2"/>
-              </svg>
-              Responsable adoración infantil
-            </span>
+            <span>👶 Responsable adoración infantil</span>
           </label>
 
           <div class="input-wrapper">
@@ -1254,18 +1072,7 @@
         <div class="field-group">
 
           <label for="mensajeMusical">
-            <span class="label-icon">
-              <svg viewBox="0 0 24 24" fill="none"
-                  stroke="currentColor" stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true">
-                <path d="M9 18V5l12-2v13"/>
-                <circle cx="6" cy="18" r="3"/>
-                <circle cx="18" cy="16" r="3"/>
-              </svg>
-              Responsable mensaje musical
-            </span>
+            <span>🎶 Responsable mensaje musical</span>
           </label>
 
           <div class="input-wrapper">
@@ -1304,50 +1111,13 @@
           id="btnWhatsapp"
           class="btn-whatsapp"
           disabled>
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
-            <circle cx="18" cy="5" r="3"/>
-            <circle cx="6" cy="12" r="3"/>
-            <circle cx="18" cy="19" r="3"/>
-            <path d="m8.7 13.5 6.6 4"/>
-            <path d="m15.3 6.5-6.6 4"/>
-          </svg>
-          <span>Compartir</span>
+          📤 Compartir
         </button>
 
         <button
           id="btnLimpiar"
-          class="btn-reset"
-          type="button">
-
-          <svg
-            width="19"
-            height="19"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
-
-            <path d="M3 6h18"/>
-            <path d="M8 6V4h8v2"/>
-            <path d="M19 6l-1 14H6L5 6"/>
-            <path d="M10 10v7"/>
-            <path d="M14 10v7"/>
-
-          </svg>
-
-          <span>Limpiar</span>
+          class="btn-reset">
+          🗑️ Limpiar
         </button>
 
       </div>
@@ -1414,57 +1184,15 @@
 
     <button
       id="btnMobileClear"
-      class="btn-reset"
-      type="button">
-
-      <svg
-        width="19"
-        height="19"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <path d="M3 6h18"/>
-        <path d="M8 6V4h8v2"/>
-        <path d="M19 6l-1 14H6L5 6"/>
-        <path d="M10 10v7"/>
-        <path d="M14 10v7"/>
-
-      </svg>
-
-      <span>Limpiar</span>
+      class="btn-reset">
+      🗑️ Limpiar
     </button>
    
     <button
       id="btnMobileShare"
       class="btn-whatsapp"
       disabled>
-
-      <svg
-        width="19"
-        height="19"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true">
-
-        <circle cx="18" cy="5" r="3"/>
-        <circle cx="6" cy="12" r="3"/>
-        <circle cx="18" cy="19" r="3"/>
-        <path d="m8.7 13.5 6.6 4"/>
-        <path d="m15.3 6.5-6.6 4"/>
-
-      </svg>
-
-      <span>Compartir liturgia</span>
-
+      📤 Compartir liturgia
     </button>
 
   </div>
@@ -1503,7 +1231,7 @@
   </div>
 
   <!-- Archivo de JavaScript externo -->
-  <script src="script.js"></script>
+  <script src="script.js?v=3.0.1"></script>
 
 </body>
 </html>

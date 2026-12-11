@@ -12,7 +12,7 @@ const CONFIG = {
 // ==========================================
 // CONFIGURACIÓN DE VERSIÓN GLOBAL
 // ==========================================
-const CONFIG_VERSION = "3.0.0"; // Actualiza esta versión según sea necesario
+const CONFIG_VERSION = "3.0.1"; // Actualiza esta versión según sea necesario
 
 function aplicarVersionGlobal() {
   const elementosVersion = document.querySelectorAll('#app-version, #app-version-footer');
@@ -54,7 +54,7 @@ plantilla.onload = () => {
   plantillaCargada = true;
   canvas.width = plantilla.naturalWidth;
   canvas.height = plantilla.naturalHeight;
-
+  
   // Ocultar pantalla de carga
   if (previewLoading) previewLoading.style.display = 'none';
 
@@ -74,6 +74,21 @@ plantilla.src = CONFIG.PLANTILLA_PRINCIPAL;
 /* =========================================================
    MAPEO DINÁMICO DE ACOMPAÑANTES Y ROLES (2, 3, 4 Y 5)
 ========================================================= */
+
+// Papel de la persona que conduce cada segmento del culto.
+// Se representa mediante una etiqueta AZUL delante del nombre.
+// Los nombres de quienes ejecutan la participación se dibujan en VERDE.
+const ETIQUETAS_PRESENTADOR = {
+  bienvenidaLectura: 'Dirige',
+  himnoInicial: 'Anuncia',
+  oracionInicial: 'Invita',
+  adoracionInfantil: 'Presenta',
+  diezmosOfrendas: 'Anuncia',
+  mensajeMusical: 'Presenta',
+  anunciaPredicador: 'Presenta',
+  himnoFinal: 'Anuncia',
+  oracionFinal: 'Dirige'
+};
 
 const ROLES_COORDS = {
   bienvenidaLectura: { x: 1108, y: 1446 },
@@ -227,6 +242,11 @@ const DISENO_DEFAULT = {
   }
 };
 
+// La plantilla de imagen y las coordenadas históricas usan tamaños diferentes.
+// Mantenemos las coordenadas de diseño originales y escalamos SOLO el texto.
+// Esto evita editar el fondo y preserva la exportación al tamaño original.
+const TAMANO_DISENO = { ancho: 1728, alto: 3642 };
+
 let diseno = DISENO_DEFAULT;
 
 /* =========================================================
@@ -283,22 +303,7 @@ function validarFechaSabado(mostrarAlerta = true) {
       inputFecha.classList.remove('st-error-flash');
       if (fechaHint) {
         fechaHint.className = 'field-hint';
-        fechaHint.innerHTML = `
-          <span class="hint-icon">
-            <svg viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true">
-              <rect x="3" y="5" width="18" height="16" rx="2"/>
-              <path d="M16 3v4M8 3v4M3 10h18"/>
-              <path d="m9 16 2 2 4-4"/>
-            </svg>
-            Ajustado automáticamente al próximo sábado.
-          </span>
-        `;
+        fechaHint.innerText = '📅 Ajustado automáticamente al próximo sábado.';
       }
       
       actualizarInterfazEstado();
@@ -310,22 +315,7 @@ function validarFechaSabado(mostrarAlerta = true) {
 
   if (fechaHint) {
     fechaHint.className = 'field-hint';
-    fechaHint.innerHTML = `
-      <span class="hint-icon">
-        <svg viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true">
-          <rect x="3" y="5" width="18" height="16" rx="2"/>
-          <path d="M16 3v4M8 3v4M3 10h18"/>
-          <path d="m9 16 2 2 4-4"/>
-        </svg>
-        Fecha válida: sábado.
-      </span>
-    `;
+    fechaHint.innerText = '📅 Fecha válida: sábado.';
   }
   return true;
 }
@@ -481,7 +471,13 @@ function actualizarVistaPrevia() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.drawImage(plantilla, 0, 0, canvas.width, canvas.height);
 
+  // Las coordenadas del programa se diseñaron para 1728 x 3642,
+  // mientras que el archivo de plantilla puede tener otra resolución.
+  // El escalado del contexto mantiene la alineación sin alterar la imagen.
+  ctx.save();
+  ctx.scale(canvas.width / TAMANO_DISENO.ancho, canvas.height / TAMANO_DISENO.alto);
   dibujarTodosLosTextos();
+  ctx.restore();
 }
 
 function dibujarErrorPlantilla() {
@@ -514,7 +510,7 @@ function dibujarTextoInteligente(texto, configuracion, opciones = {}) {
 
   const x = configuracion.x ?? 0;
   const y = configuracion.y ?? 0;
-  const maxWidth = opciones.maxWidth || canvas.width * 0.75;
+  const maxWidth = opciones.maxWidth || TAMANO_DISENO.ancho * 0.75;
   const weight = configuracion.weight || 'normal';
   const italic = configuracion.italic ? 'italic ' : '';
 
@@ -527,6 +523,48 @@ function dibujarTextoInteligente(texto, configuracion, opciones = {}) {
 
   ctx.fillText(texto, x, y);
   ctx.textAlign = 'left';
+}
+
+/**
+ * Dibuja una función corta y su responsable en una sola línea.
+ * Evita depender únicamente del azul/verde y respeta el ancho de columna.
+ * El texto final también queda incrustado en el JPG exportado.
+ */
+function dibujarResponsableConFuncion(funcion, nombre, coord, tipo = 'presenta') {
+  const persona = String(nombre || '').trim();
+  if (!persona || !coord) return;
+
+  const etiqueta = `${funcion}:`;
+  const verde = tipo === 'realiza';
+  const colorEtiqueta = verde ? '#16803c' : '#07558b';
+  const colorNombre = verde ? '#16803c' : '#142b40';
+  const anchoMaximo = TAMANO_DISENO.ancho - coord.x - 42;
+  const fontEtiqueta = 29;
+  const fontNombre = verde ? 37 : 39;
+  const espacio = 10;
+
+  ctx.save();
+  ctx.textAlign = 'left';
+  const configurarFuentes = escala => {
+    ctx.font = `700 ${Math.round(fontEtiqueta * escala)}px Arial`;
+    const anchoEtiqueta = ctx.measureText(etiqueta).width;
+    ctx.font = `${verde ? '500' : '700'} ${Math.round(fontNombre * escala)}px Arial`;
+    const anchoNombre = ctx.measureText(persona).width;
+    return { anchoEtiqueta, anchoNombre };
+  };
+  let escala = 1;
+  let medidas = configurarFuentes(escala);
+  while (medidas.anchoEtiqueta + espacio * escala + medidas.anchoNombre > anchoMaximo && escala > .62) {
+    escala -= .02;
+    medidas = configurarFuentes(escala);
+  }
+  ctx.fillStyle = colorEtiqueta;
+  ctx.font = `700 ${Math.round(fontEtiqueta * escala)}px Arial`;
+  ctx.fillText(etiqueta, coord.x, coord.y);
+  ctx.font = `${verde ? '500' : '700'} ${Math.round(fontNombre * escala)}px Arial`;
+  ctx.fillStyle = colorNombre;
+  ctx.fillText(persona, coord.x + medidas.anchoEtiqueta + espacio * escala, coord.y);
+  ctx.restore();
 }
 
 function dibujarAcompanantesDinamicos() {
@@ -555,10 +593,11 @@ function dibujarAcompanantesDinamicos() {
       rolesAsignados.forEach(claveRol => {
         const coord = ROLES_COORDS[claveRol];
         if (coord) {
-          dibujarTextoInteligente(
+          dibujarResponsableConFuncion(
+            ETIQUETAS_PRESENTADOR[claveRol] || 'Presenta',
             nombre,
-            { x: coord.x, y: coord.y, fontSize: 40, weight: 'bold', color: '#0f172a', align: 'left' },
-            { maxWidth: canvas.width * 0.42 }
+            coord,
+            'presenta'
           );
         }
       });
@@ -568,7 +607,7 @@ function dibujarAcompanantesDinamicos() {
     const claveLista = `acompanante${numAcompanante}`;
     if (diseno[claveLista]) {
       dibujarTextoInteligente(nombre, diseno[claveLista], {
-        maxWidth: canvas.width * 0.55
+        maxWidth: TAMANO_DISENO.ancho * 0.55
       });
     }
   });
@@ -579,66 +618,63 @@ function dibujarTodosLosTextos() {
 
   if (fecha) {
     dibujarTextoInteligente(fecha, diseno.fecha, {
-      maxWidth: canvas.width * 0.35
+      maxWidth: TAMANO_DISENO.ancho * 0.35
     });
   }
 
   dibujarTextoInteligente(
     obtenerValor('predicador'),
     diseno.predicador,
-    { maxWidth: canvas.width * 0.65 }
+    { maxWidth: TAMANO_DISENO.ancho * 0.65 }
   );
 
   if (obtenerValor('predicador')) {
-    dibujarTextoInteligente(
+    dibujarResponsableConFuncion(
+      'Predica',
       obtenerValor('predicador'),
-      {
-        ...diseno.predicador,
-        x: diseno.predicador.x2,
-        y: diseno.predicador.y2,
-        fontSize: 40,
-        weight: 'normal',
-        color: '#15803d'
-      },
-      { maxWidth: canvas.width * 0.55 }
+      { x: diseno.predicador.x2, y: diseno.predicador.y2 },
+      'realiza'
     );
   }
 
   dibujarTextoInteligente(obtenerValor('lectura'), diseno.lectura, {
-    maxWidth: canvas.width * 0.65
+    maxWidth: TAMANO_DISENO.ancho * 0.65
   });
 
   dibujarTextoInteligente(
     obtenerValor('himnoInicial'),
     diseno.himnoInicial,
-    { maxWidth: canvas.width * 0.25 }
+    { maxWidth: TAMANO_DISENO.ancho * 0.25 }
   );
 
   dibujarTextoInteligente(
     obtenerValor('himnoFinal'),
     diseno.himnoFinal,
-    { maxWidth: canvas.width * 0.25 }
+    { maxWidth: TAMANO_DISENO.ancho * 0.25 }
   );
 
   // Mapeo dinámico e inteligente de roles y lista inferior (2 a 5 acompañantes)
   dibujarAcompanantesDinamicos();
 
-  dibujarTextoInteligente(
+  dibujarResponsableConFuncion(
+    'Dirige oración',
     obtenerValor('familiaOracion'),
     diseno.familiaOracion,
-    { maxWidth: canvas.width * 0.42 }
+    'realiza'
   );
 
-  dibujarTextoInteligente(
+  dibujarResponsableConFuncion(
+    'Realiza',
     obtenerValor('adoracionInfantil'),
     diseno.adoracionInfantil,
-    { maxWidth: canvas.width * 0.42 }
+    'realiza'
   );
 
-  dibujarTextoInteligente(
+  dibujarResponsableConFuncion(
+    'Interpreta',
     obtenerValor('mensajeMusical'),
     diseno.mensajeMusical,
-    { maxWidth: canvas.width * 0.42 }
+    'realiza'
   );
 }
 
